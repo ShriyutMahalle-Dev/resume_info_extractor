@@ -1,6 +1,5 @@
-from extractor import ResumeExtractor, extract_text_from_upload
 from flask import Flask, render_template, request
-from extractor import ResumeExtractor
+from extractor import ResumeExtractor, extract_text_from_upload
 
 app = Flask(__name__)
 
@@ -25,16 +24,19 @@ def index():
         if raw_text and not error:
             extractor = ResumeExtractor(raw_text)
             extracted_data = extractor.extract_all()
-            role_match = extractor.score_against_role(required_skills, role_title)
+            role_match = extractor.score_against_role(
+                required_skills_input=required_skills,
+                role_title=role_title,
+            )
 
     return render_template(
         "index.html",
-        data=extracted_data,
-        error=error,
-        raw_text=raw_text,
+        extracted_data=extracted_data,
+        role_match=role_match,
         role_title=role_title,
         required_skills=required_skills,
-        role_match=role_match,
+        raw_text=raw_text,
+        error=error,
     )
 
 
